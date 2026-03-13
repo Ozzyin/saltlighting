@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lighting Modes</title>
+
+<style>
+
+body{
+margin:0;
+background:#0f0f0f;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* portrait image */
+
+.room{
+width:100%;
+max-width:420px;
+height:80vh;
+background-size:cover;
+background-position:center;
+transition:0.5s;
+}
+
+/* dots container */
+
+.controls{
+display:flex;
+gap:18px;
+padding:20px;
+}
+
+/* dot button */
+
+.dot{
+width:16px;
+height:16px;
+border-radius:50%;
+background:#aaa;
+cursor:pointer;
+position:relative;
+transition:0.3s;
+}
+
+.dot:hover{
+background:#ff9800;
+transform:scale(1.2);
+}
+
+/* tooltip */
+
+.dot span{
+position:absolute;
+bottom:28px;
+left:50%;
+transform:translateX(-50%);
+background:#222;
+padding:4px 10px;
+border-radius:6px;
+font-size:12px;
+white-space:nowrap;
+opacity:0;
+pointer-events:none;
+transition:0.2s;
+}
+
+.dot:hover span{
+opacity:1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="room" class="room"></div>
+
+<div class="controls">
+
+<div class="dot" onclick="setMode('images/off.jpg')">
+<span>All Off</span>
+</div>
+
+<div class="dot" onclick="setMode('images/warm.jpg')">
+<span>Warm</span>
+</div>
+
+<div class="dot" onclick="setMode('images/normal.jpg')">
+<span>Normal</span>
+</div>
+
+<div class="dot" onclick="setMode('images/bright.jpg')">
+<span>Bright</span>
+</div>
+
+<div class="dot" onclick="setMode('images/shelf.jpg')">
+<span>Shelf Lights</span>
+</div>
+
+<div class="dot" onclick="setMode('images/night.jpg')">
+<span>Night</span>
+</div>
+
+</div>
+
+<script>
+
+const room = document.getElementById("room")
+
+function setMode(image){
+room.style.backgroundImage = `url(${image})`
+}
+
+setMode("images/off.jpg")
+
+</script>
+
+</body>
+</html>
